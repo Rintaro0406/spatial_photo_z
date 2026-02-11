@@ -1,5 +1,5 @@
-catalog_params: # britsh or american spelling, here I prefer shorter names
-  catalog_path: "/Users/r.kanaki/code/spatial_selection_photo_z/data/micecat1_64_sed_mag_r.csv.bz2" # 1/64 of the whole mice galaxy catalog
+catalog_params:
+  catalog_path: "/Users/r.kanaki/code/data/spatial_photo_z/micecat1_64_sed_mag_r.csv.bz2" #path to the catalog file
   catalog_dtype:
     id: int64
     ra: float64
@@ -40,13 +40,7 @@ data_prep_params: # data preparation parameters
     - i_des_realization
     - z_des_realization
     - y_des_realization
-  magnitude_true: # observed magnitude without noise in DES bands
-    - g_des_true
-    - r_des_true
-    - i_des_true
-    - z_des_true
-    - y_des_true
-  magnitude_error_realization:
+  magnitude_error_realization: # error in observed magnitude with noise in DES bands
     - g_des_realization_error
     - r_des_realization_error
     - i_des_realization_error

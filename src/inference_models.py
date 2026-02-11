@@ -1,9 +1,10 @@
+import os
+import sys
 import jax.scipy.special
 import jax.scipy.stats
 import jax.random as random
 import jax.numpy as jnp
 import jax
-from src.utils import utils
 from src.utils import measure_time
 from collections import defaultdict
 import json
@@ -12,9 +13,6 @@ from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 import scipy.stats as stats
 import numpy as np
-import os
-import sys
-sys.path.append(os.path.join(os.path.dirname(__file__), "../.."))
 
 
 # Set a random seed for reproducibility
