@@ -11,7 +11,6 @@ __pycache__/
 
 # Outputs (never track)
 output/
-outputs/
 results/
 
 # Large binary artifacts
@@ -21,5 +20,5 @@ results/
 
 # Plots (only keep paper figures)
 plots/*
-!plots/paper/
+!plots/Kanaki_et_al_2026/
 EOF

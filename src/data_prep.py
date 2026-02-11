@@ -1,17 +1,15 @@
 import os 
 import sys
-
 from sympy import fraction
 sys.path.append(os.path.join(os.path.dirname(__file__), "../.."))
 import numpy as np
 import healpy as hp
-import src.utils.utils as utils
+import src.utils as utils
 from sklearn.model_selection import train_test_split
 from astropy.io import fits
 from scipy.optimize import curve_fit
 from scipy.spatial import cKDTree
 from scipy.interpolate import interp1d
-
 import yaml
 import numpy as np
 import healpy as hp

@@ -4,7 +4,7 @@ import jax.random as random
 import jax.numpy as jnp
 import jax
 from src.utils import utils
-from src.utils.utils import measure_time
+from src.utils import measure_time
 from collections import defaultdict
 import json
 from sklearn.neighbors import KNeighborsRegressor
