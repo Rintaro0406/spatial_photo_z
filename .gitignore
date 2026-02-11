@@ -1,0 +1,25 @@
+cat <<EOF > .gitignore
+# OS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Outputs (never track)
+output/
+outputs/
+results/
+
+# Large binary artifacts
+*.npz
+*.pkl
+*.zip
+
+# Plots (only keep paper figures)
+plots/*
+!plots/paper/
+EOF

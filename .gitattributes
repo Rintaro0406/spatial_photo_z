@@ -1,0 +1,11 @@
+cat <<EOF > .gitattributes
+*.ipynb linguist-language=Python
+*.ipynb linguist-generated
+
+*.csv linguist-documentation
+*.fits linguist-documentation
+
+*.pdf linguist-generated
+*.png linguist-generated
+*.jpg linguist-generated
+EOF
