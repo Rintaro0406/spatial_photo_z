@@ -7,12 +7,7 @@ import healpy as hp
 import src.utils as utils
 from sklearn.model_selection import train_test_split
 from astropy.io import fits
-from scipy.optimize import curve_fit
 from scipy.spatial import cKDTree
-from scipy.interpolate import interp1d
-import yaml
-import numpy as np
-import healpy as hp
 import camb
 from cosmology import Cosmology
 import glass
@@ -86,7 +81,6 @@ def ra_dec_mask(data, ra_col="ra", dec_col="dec"):
 def magcut_i_band(data, mag_col="i_des_realization", mag_cut=23.5):
     """
     Apply a magnitude cut to the input data.
-
     This function applies a magnitude cut to the input data based on the specified magnitude column
     and magnitude threshold.
 
@@ -103,7 +97,6 @@ def magcut_i_band(data, mag_col="i_des_realization", mag_cut=23.5):
 def healpix_map_in_deg2(healpix_map, nside, sampling_rate=64):
     """
     Convert a Healpix map to galaxies per square degree.
-
     This function converts a Healpix map of galaxy density to galaxies per square degree based on the
     sampling rate and the area of each pixel.
 
@@ -121,9 +114,7 @@ def healpix_map_in_deg2(healpix_map, nside, sampling_rate=64):
 def high_density_threshold(healpix_map_deg2, mean_shift_sg=0.5):
     """
     Calculate the threshold for high-density
-
     This function calculates the threshold for high-density pixels based on the mean shift.
-
     Args:
         healpix_map_deg2 (np.ndarray): The Healpix map of galaxy density in galaxies per square degree.
         mean_shift_sg (float, optional): The mean shift in standard deviations. Defaults to 0.5.
@@ -146,6 +137,15 @@ def high_density_threshold(healpix_map_deg2, mean_shift_sg=0.5):
 def get_pixel_indices(data, nside, ra_col='ra', dec_col='dec', nest=True):
     """
     Get the pixel indices for the data points in the Healpix map.
+    This function calculates the pixel indices for the data points based on their RA and Dec values and the nside parameter of the Healpix map.
+    Args:   
+        data (pd.DataFrame): The input data containing RA and Dec columns. 
+        nside (int): The nside parameter of the Healpix map. 
+        ra_col (str, optional): The column name for RA values. Defaults to 'ra'. dec_col (str, optional): The column name for Dec values. Defaults to 'dec'. nest (bool, optional): Whether to use nested indexing. Defaults to True. Returns: np.ndarray: An array of pixel indices corresponding to the data points.
+        dec_col (str, optional): The column name for Dec values. Defaults to 'dec'. 
+        nest (bool, optional): Whether to use nested indexing. Defaults to True. 
+    Returns: 
+        np.ndarray: An array of pixel indices corresponding to the data points.
     """
     # Convert RA and Dec to theta and phi
     theta = np.radians(90 - data[dec_col])
@@ -157,6 +157,17 @@ def get_pixel_indices(data, nside, ra_col='ra', dec_col='dec', nest=True):
 def create_healpix_map(data, nside, ra_col, dec_col, edge_cut=False, nest=True):
     """
     Create a Healpix map from the data and optionally filter out edge pixels.
+    This function creates a Healpix map of galaxy density based on the pixel indices calculated from the RA and Dec values of the data. It also has an option to filter out edge pixels that have at least one zero neighbor.
+    Args:
+        data (pd.DataFrame): The input data containing RA and Dec columns. 
+        nside (int): The nside parameter of the Healpix map. 
+        ra_col (str): The column name for RA values. 
+        dec_col (str): The column name for Dec values. 
+        edge_cut (bool, optional): Whether to filter out edge pixels. Defaults to False. 
+        nest (bool, optional): Whether to use nested indexing. Defaults to True. 
+    Returns:    
+        np.ndarray: The Healpix map of galaxy density. 
+        pd.DataFrame: The updated data with pixel indices and optionally filtered for edge pixels.
     """
 
     # Get the pixel indices for the data points
@@ -187,7 +198,13 @@ def create_healpix_map_in_deg2(data, nside, sampling_rate=64, edge_cut=False, ra
 
     This function creates a Healpix map of galaxy density in galaxies per square degree based on the pixel
     indices, nside, and sampling rate.
-    
+    Args:
+        data (pd.DataFrame): The input data containing RA and Dec columns. 
+        nside (int): The nside parameter of the Healpix map.
+        sampling_rate (int, optional): The sampling rate for converting to galaxies per square degree. Defaults to 64.
+        edge_cut (bool, optional): Whether to filter out edge pixels. Defaults to False.
+        ra_col (str, optional): The column name for RA values. Defaults to 'ra'.
+        dec_col (str, optional): The column name for Dec values. Defaults to 'dec'.
     Returns:
         np.ndarray: The Healpix map of galaxy density in galaxies per square degree.
     """
@@ -198,7 +215,6 @@ def create_healpix_map_in_deg2(data, nside, sampling_rate=64, edge_cut=False, ra
 def sed_type(template):
     """
     Return the SED type based on the Cosmos template number.
-
     This function returns the SED type based on the Cosmos template number.
 
     Args:
@@ -241,6 +257,8 @@ def create_hsc_map_with_magcut(file_path, nside, mag_column, mag_cut, ra_index='
         ra_index (str): The column name for Right Ascension (RA).
         dec_index (str): The column name for Declination (Dec).
         mask_gal_orig (np.ndarray, optional): A mask to filter galaxies based on their original classification.
+    Returns:
+        density_map (np.ndarray): The Healpix map of galaxy density in galaxies per square degree.
     '''
     npix = hp.nside2npix(nside)
     data = []
@@ -275,6 +293,8 @@ def create_hsc_map_with_magcut_mask_star(file_path, nside, mag_column, mag_cut, 
         ra_index (str): The column name for Right Ascension (RA).
         dec_index (str): The column name for Declination (Dec).
         mask_gal_orig (np.ndarray, optional): A mask to filter galaxies based on their original classification.
+    Returns:
+        density_map (np.ndarray): The Healpix map of galaxy density in galaxies per square degree.
     '''
     npix = hp.nside2npix(nside)
     data = []
@@ -296,6 +316,15 @@ def create_hsc_map_with_magcut_mask_star(file_path, nside, mag_column, mag_cut, 
     return density_map
 
 def get_galaxy_density(healpix_map, nside):
+    """
+    Calculate the galaxy density from the Healpix map.
+    This function calculates the galaxy density from the Healpix map by counting the number of rednon-zero pixels, calculating the area covered by these pixels, and then dividing the total number of galaxies by this area. 
+    Args:
+        healpix_map (np.ndarray): The Healpix map of galaxy density in galaxies per square degree. 
+        nside (int): The nside parameter of the Healpix map. 
+    Returns: 
+        float: The density of galaxies in galaxies per square degree. 
+    """
     npix = hp.nside2npix(nside)
     print(f'Number of pixels in fullsky given nside: {npix}')
     non_zero_healpix_map = healpix_map[healpix_map > 0]
@@ -314,11 +343,9 @@ def get_galaxy_density(healpix_map, nside):
 def resample_datasets(datasets, seed):
     """
     Resample the datasets for bootstrapping.
-
     Args:
         datasets (dict): A dictionary of DataFrames to resample.
         seed (int): The random seed for reproducibility.
-
     Returns:
         dict: A dictionary of resampled DataFrames.
     """
@@ -335,7 +362,6 @@ def get_pixel_neighbor_pairs(healpix_map, nside):
     Parameters:
     healpix_map (numpy.ndarray): The HEALPix map data.
     nside (int): The nside parameter for HEALPix.
-
     Returns:
     numpy.ndarray: Array of pairs of pixel values and their neighboring pixel values.
     """
@@ -359,10 +385,8 @@ def get_pixel_neighbor_pairs(healpix_map, nside):
 def calculate_pearson_correlation(pairs):
     """
     Calculate the Pearson correlation coefficient using pairs of pixel values.
-
     Parameters:
-    pairs (numpy.ndarray): Array of pairs of pixel values and their neighboring pixel values.
-
+        pairs (numpy.ndarray): Array of pairs of pixel values and their neighboring pixel values.
     Returns:
     float: Pearson correlation coefficient.
     """
@@ -378,6 +402,16 @@ def calculate_pearson_correlation(pairs):
 def ripley_k_function(ra, dec, r_max, n_steps=20, area=None):
     """
     Compute Ripley's K-function (approximate flat sky, small area).
+
+    Args:
+        ra (array-like): Right Ascension of the points. 
+        dec (array-like): Declination of the points. 
+        r_max (float): Maximum radius to compute K-function. 
+        n_steps (int, optional): Number of radius steps. Defaults to 20. 
+        area (float, optional): Area of the region. If None, it will be estimated from the data. 
+    Returns: 
+        radii (numpy.ndarray): Array of radius values. 
+        L (numpy.ndarray): Array of L-function values corresponding to the radii.
     """
     xy = np.column_stack((ra, dec))
     tree = cKDTree(xy)
