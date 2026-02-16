@@ -4,6 +4,8 @@ import gc
 import sys
 import os
 import yaml
+import jax
+import pickle
 import numpy as np
 import pandas as pd
 from functools import wraps
@@ -207,3 +209,58 @@ def restructure_catalogue_to_df(catalogue: np.ndarray, dtype_map: dict) -> pd.Da
             df[col] = df[col].astype(dtype)
     
     return df
+
+def save_spatial_result(save_path, result):
+    """
+    Save spatial inference results in a compressed .npz + metadata pickle.
+
+    Arrays → np.savez_compressed
+    Non-arrays → pickle
+    """
+    os.makedirs(os.path.dirname(save_path), exist_ok=True)
+
+    arrays = {}
+    metadata = {}
+
+    for key, value in result.items():
+        if isinstance(value, (np.ndarray,)):
+            arrays[key] = value
+        else:
+            # Convert JAX arrays to numpy
+            try:
+                arrays[key] = np.asarray(value)
+            except Exception:
+                metadata[key] = value
+
+    # Save arrays in .npz
+    npz_path = save_path + ".npz"
+    np.savez_compressed(npz_path, **arrays)
+
+    # Save metadata in pickle
+    pkl_path = save_path + ".pkl"
+    with open(pkl_path, "wb") as f:
+        pickle.dump(metadata, f)
+
+    print(f"Saved arrays → {npz_path}")
+    print(f"Saved metadata → {pkl_path}")
+
+def load_spatial_result(load_path):
+    """
+    Load spatial inference results saved with save_spatial_result().
+    """
+
+    npz_path = load_path + ".npz"
+    pkl_path = load_path + ".pkl"
+
+    arrays = np.load(npz_path, allow_pickle=True)
+    arrays = {k: arrays[k] for k in arrays.files}
+
+    with open(pkl_path, "rb") as f:
+        metadata = pickle.load(f)
+
+    result = {}
+    result.update(arrays)
+    result.update(metadata)
+
+    print(f"Loaded from {npz_path} and {pkl_path}")
+    return result

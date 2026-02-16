@@ -235,7 +235,57 @@ def compute_bootstrap_stats(all_summaries, eval_counts):
 
     return summary_stats
 
+def get_mu_sigma_from_result(result, N_real=100):
+    """
+    Given spatial inference result dict, compute mu and sigma^2
+    of the lognormal prior via Gamma-Dirichlet sampling + EM.
 
+    Parameters
+    ----------
+    result : dict
+        Output from SpatialRedshiftInference.run_inference()
+    N_real : int
+        Number of Gamma/Dirichlet samples per pixel.
+
+    Returns
+    -------
+    mu : ndarray, shape (N_z,)
+    sigma2 : ndarray, shape (N_z,)
+    N_tot : ndarray, shape (N_pix,)
+        Estimated total number of galaxies per pixel.
+    """
+
+    # --- Extract needed arrays ---
+    mean_alpha_all = result["alpha_final_all"]       # (N_pix, N_z)
+    lambda_all = result["lambdas_all"]               # (N_pix, N_z)
+    posterior_means_all = result["posterior_means_all"]  # (N_pix, N_z)
+
+    # --- Compute N_tot per pixel ---
+    N_tot = lambda_all / posterior_means_all         # (N_pix, N_z)
+
+    # --- Dimensions ---
+    N_pix, N_z = mean_alpha_all.shape
+
+    # --- Gamma samples for pi ---
+    gamma_samples = np.random.gamma(
+        shape=mean_alpha_all[:, None, :],   # (N_pix, 1, N_z)
+        scale=1.0,
+        size=(N_pix, N_real, N_z)           # (N_pix, N_real, N_z)
+    )
+
+    # Normalize → Dirichlet samples (pi)
+    pi_samples = gamma_samples / gamma_samples.sum(axis=-1, keepdims=True)
+
+    # --- Lambda samples ---
+    lambda_samples = pi_samples * N_tot[:, None, :]   # (N_pix, N_real, N_z)
+
+    # --- EM lognormal update ---
+    log_lambda = np.log(lambda_samples)
+
+    mu = log_lambda.mean(axis=(0, 1))                 # (N_z,)
+    sigma2 = log_lambda.var(axis=(0, 1), ddof=0)      # (N_z,)
+
+    return mu, sigma2, N_tot
 class Inference_Models_Comparison:
     """
     -----------------------------

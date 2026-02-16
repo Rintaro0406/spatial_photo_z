@@ -1,0 +1,103 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
+\usepackage{standalone} % for \includestandalone
+\usepackage{tikz}
+\usetikzlibrary{fit,positioning,calc} % same as in your standalone
+
+
+
+\begin{document}
+\begin{tikzpicture}[node distance=1.6cm]
+% ----- styles -----
+\tikzset{
+  obs/.style    = {circle, draw, fill=gray!30, minimum size=18pt, inner sep=1pt},
+  latent/.style = {circle, draw, minimum size=18pt, inner sep=1pt},
+  param/.style  = {circle, fill=black, minimum size=5pt, inner sep=0pt},
+  plate/.style  = {draw, rounded corners, dashed, inner sep=6pt},
+  arrow/.style  = {->, >=stealth, thick},
+  % Deterministic transformation arrow
+  detarrow/.style = {->, >=stealth, thick, dashed}
+}
+%------------------- top row: LGCP -------------------%
+% hyperparameters
+\node[param] (Mk)      at (0,0)       {};
+\node[above=2pt of Mk] {\small $\mu_\nu$};
+
+\node[param, below=0.9cm of Mk] (sigk) {};
+\node[above=2pt of sigk] {\small $\sigma_{\nu}^2$};
+
+% latent Gaussian field
+\node[latent, right=2.0cm of Mk] (delta) {$\zeta_{i,\nu}$};
+
+% Poisson intensity
+\node[latent, right=2.2cm of delta] (lambda) {$\lambda_{i,\nu}$};
+
+% Poisson intensity
+\node[latent, right=2.2cm of lambda] (sumlambda) {$\sum_{\nu}\lambda_{i,\nu}$};
+
+% counts (observed)
+\node[obs, right=2.2cm of sumlambda] (N) {$N_{i}$};
+
+% arrows (LGCP)
+\draw[arrow] (Mk)    -- node[above]{\small Gaussian} (delta);
+\draw[arrow] (sigk)  -- (delta);
+\draw[detarrow] (lambda) -- (sumlambda);
+\draw[detarrow] (delta) -- node[above,sloped]{\small$\exp$} (lambda);
+\draw[arrow] (sumlambda) -- node[above]{\small Poisson} (N);
+
+% LGCP dashed box
+\node[plate, fit=(Mk) (sigk) (delta) (sumlambda) (lambda) (N),
+      label=above:{\small Spatial Model of Galaxies}] (lgcpbox) {};
+
+%------------------- bottom row: Dirichlet / categorical -------------------%
+% Dirichlet hyperparameter
+%\node[param, below=2.4cm of delta] (alpha) {};
+%\node[above=1pt of alpha] {\small $\alpha_i$};
+
+% pi_ik
+\node[latent, below=2.4cm of delta] (pi) {$\boldsymbol{\pi}_{i}$};
+
+% normalisation from lambda to pi (schematic)
+\draw[detarrow] (lambda) -- ++(0,-1.0) -| node[pos=0.,right]{\small Normalize}
+                                      (pi);
+
+% categorical z_ij
+\node[latent, right=2.4cm of pi] (ztrue) {$z_{i,m}$};
+\draw[arrow] (pi) -- node[above]{\small Categorical} (ztrue);
+
+% noisy redshift and flux model
+\node[latent, right=2.4cm of ztrue] (ztilde) {$\tilde z_{i,m}$};
+\node[obs, right=2.0cm of ztilde]   (f) {$F_{i,m}$};
+
+\draw[arrow] (ztrue)  -- node[above]{\small noisy realisation} (ztilde);
+\draw[arrow] (ztilde) -- node[above]{\small flux model} (f);
+
+% dashed boxes for lower part
+%\node[plate, fit=(alpha) (pi),
+ %     label=above:{\small Dirichlet prior}] (dirbox) {};
+
+\node[plate, fit=(pi) (ztilde) (f),
+      label=above:{\small Flux / photometry model}] (fluxbox) {};
+
+%------------------- legend -------------------%
+\node[obs, below=1.0cm of pi, xshift=-0.6cm] (legobs) {};
+\node[right=2pt of legobs] {\small observable};
+
+\node[latent, right=2.0cm of legobs] (leglat) {};
+\node[right=2pt of leglat] {\small latent};
+
+\node[param, right=2.0cm of leglat] (leghyp) {};
+\node[right=2pt of leghyp] {\small hyperparameter};
+
+\coordinate (legarrow) at ($(legobs.south west) + (0,-0.9)$);
+
+% stochastic arrow
+\draw[arrow] (legarrow) -- ++(1.4,0)
+    node[right] {\small stochastic};
+
+% deterministic arrow (a bit further down)
+\coordinate (legarrowdet) at ($(legarrow) + (0,-0.6)$);
+\draw[detarrow] (legarrowdet) -- ++(1.4,0)
+    node[right] {\small deterministic};
+\end{tikzpicture}
+\end{document}

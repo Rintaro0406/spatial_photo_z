@@ -6,63 +6,7 @@ import pandas as pd
 import src.utils as utils
 import src.data_prep as data_prep
 import src.inference_models as inference_models
-import jax
-import pickle
-
-def save_spatial_result(save_path, result):
-    """
-    Save spatial inference results in a compressed .npz + metadata pickle.
-
-    Arrays → np.savez_compressed
-    Non-arrays → pickle
-    """
-    os.makedirs(os.path.dirname(save_path), exist_ok=True)
-
-    arrays = {}
-    metadata = {}
-
-    for key, value in result.items():
-        if isinstance(value, (np.ndarray,)):
-            arrays[key] = value
-        else:
-            # Convert JAX arrays to numpy
-            try:
-                arrays[key] = np.asarray(value)
-            except Exception:
-                metadata[key] = value
-
-    # Save arrays in .npz
-    npz_path = save_path + ".npz"
-    np.savez_compressed(npz_path, **arrays)
-
-    # Save metadata in pickle
-    pkl_path = save_path + ".pkl"
-    with open(pkl_path, "wb") as f:
-        pickle.dump(metadata, f)
-
-    print(f"Saved arrays → {npz_path}")
-    print(f"Saved metadata → {pkl_path}")
-
-def load_spatial_result(load_path):
-    """
-    Load spatial inference results saved with save_spatial_result().
-    """
-
-    npz_path = load_path + ".npz"
-    pkl_path = load_path + ".pkl"
-
-    arrays = np.load(npz_path, allow_pickle=True)
-    arrays = {k: arrays[k] for k in arrays.files}
-
-    with open(pkl_path, "rb") as f:
-        metadata = pickle.load(f)
-
-    result = {}
-    result.update(arrays)
-    result.update(metadata)
-
-    print(f"Loaded from {npz_path} and {pkl_path}")
-    return result
+from pathlib import Path
 
 def main(config_path):
     """
@@ -101,7 +45,8 @@ def main(config_path):
         seed=int(model_params["key_seed"])
     )
     spatial_result = spatial_inference.run_inference()
-    save_spatial_result(config["output_path"]["inference_output"], spatial_result)
+    save_path = Path(model_params["output_path"])/"spatial_inference_results"
+    utils.save_spatial_result(str(save_path), spatial_result)
     print("All spatial inferences completed and results saved.")
 
 if __name__ == "__main__":

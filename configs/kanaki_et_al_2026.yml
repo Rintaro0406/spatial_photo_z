@@ -1,5 +1,5 @@
 catalog_params:
-  catalog_path: "../data/spatial_photo_z/micecat1_64_sed_mag_r.csv.bz2" #path to the catalog file, replace with your actual path
+  catalog_path: "/Users/r.kanaki/code/spatial_photo_z/data/micecat1_64_sed_mag_r.csv.bz2" #path to the catalog file, replace with your actual path
   catalog_dtype:
     id: int64
     ra: float64
@@ -75,7 +75,7 @@ inference_params:
   gal_bin_max: 1.45
   gal_bin_min: 0.0001
   sample_num: 1000
-
+  output_path: "outputs/"
 
 output_path:
   data_prep_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_data_prep"
