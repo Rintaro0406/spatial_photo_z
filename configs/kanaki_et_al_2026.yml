@@ -1,5 +1,5 @@
 catalog_params:
-  catalog_path: "/Users/r.kanaki/code/data/spatial_photo_z/micecat1_64_sed_mag_r.csv.bz2" #path to the catalog file
+  catalog_path: "../data/spatial_photo_z/micecat1_64_sed_mag_r.csv.bz2" #path to the catalog file, replace with your actual path
   catalog_dtype:
     id: int64
     ra: float64
@@ -40,18 +40,6 @@ data_prep_params: # data preparation parameters
     - i_des_realization
     - z_des_realization
     - y_des_realization
-  magnitude_error_realization: # error in observed magnitude with noise in DES bands
-    - g_des_realization_error
-    - r_des_realization_error
-    - i_des_realization_error
-    - z_des_realization_error
-    - y_des_realization_error
-  magnitude_error_true:
-    - g_des_true_error
-    - r_des_true_error
-    - i_des_true_error
-    - z_des_true_error
-    - y_des_true_error
   sed_type: # spectral energy distribution template
     - sed_template
   abs_mag: # absolute magnitude
@@ -79,6 +67,30 @@ data_prep_params: # data preparation parameters
     - "1.0-1.4"
   n_bootstrap: 100
   eval_counts: [1, 5, 10, 20, 25, 50, 75, 100]
+
+inference_params:
+  key_seed: 42
+  gal_sig_noisy: 0.03
+  gal_bin_num: 121
+  gal_bin_max: 1.45
+  gal_bin_min: 0.0001
+  sample_num: 1000
+
+
+output_path:
+  data_prep_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_data_prep"
+  inference_output: "/Users/r.kanaki/code/data/spatial_photo_z/mice_gc_inference_output"
+  stratified_data_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_data_prep/"
+  model_eval_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_inference_comparison/"
+  model_eval_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_inference_comparison/"
+  spatial_select_single_real_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_single_real/"
+  spatial_select_single_real_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_single_real/"
+  spatial_select_bootstrap_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_bootstrap/"
+  spatial_select_bootstrap_base_dir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_bootstrap/"
+  stratified_data_names:
+    high_density: "high_density.csv.bz2"
+    low_density: "low_density.csv.bz2"
+    random_sample: "random_sampling.csv.bz2"
 
 models_params_comparison:
   random_forest:
@@ -113,85 +125,3 @@ models_params_bootstrap:
     enabled: true
     neighbors: 1
     metric: "euclidean"
-
-model_params_dirichlet_VI:
-  key_seed: 42
-  gal_sig_noisy: 0.03
-  gal_bin_num: 121
-  gal_bin_max: 1.45
-  gal_bin_min: 0.0001
-  sample_num: 1000
-
-lognormal_simulation_params:
-  random_seed: 42
-  output_fits_path: "/Users/r.kanaki/code/spatial_selection_photo_z/output/lognormal_simulation.fits"
-
-  dndz:
-    dndz_lenses: "/Users/r.kanaki/code/dirac_mcmc_subspaces/data/dNdz_lenses.dat" # lens redshift distribution
-    dndz_sources: "/Users/r.kanaki/code/dirac_mcmc_subspaces/data/dNdz_sources.dat" # source redshift distribution
-    
-  cosmology:
-    h: 0.7 # Hubble constant
-    Oc: 0.25 # Omega matter
-    Ob: 0.044 # Omega baryon
-
-  simulation:
-    nside: 256 # HEALPix nside parameter
-    lmax: 256 # maximum multipole
-    zmin: 0.0 # minimum redshift
-    zmax: 3.0 # maximum redshift
-    dx: 200.0 # pixel size in degrees
-    ncorr: 3 # number of correlation functions to compute
-
-  galaxies:
-    z_mode: 0.9 # mode of the redshift distribution
-    alpha: 2.0 # slope of the redshift distribution
-    beta: 1.5 # slope of the luminosity function
-    n_arcmin2: 20 # number of galaxies per square arcminute
-    nbins: 11 # number of redshift bins
-    bias: 1.2 # bias parameter for the galaxy distribution
-    sigma_z0: 0.03 # intrinsic scatter in redshift
-    sigma_e: 0.27 # intrinsic scatter in the observed magnitude
-    Nz: 500 # number of redshift bins for the galaxy distribution
-
-  healpix_params:
-    nside: 32
-    ra_col: "RA"
-    dec_col: "DEC"
-
-  catalogue_dtype:
-    RA: float32
-    DEC: float32
-    Z_TRUE: float32
-    PHZ: float32
-    ZBIN: int32
-    G1: float32
-    G2: float32
-
-  model_params_dirichlet_VI:
-    key_seed: 42
-    gal_sig_noisy: 0.03
-    gal_bin_num: 121
-    gal_bin_max: 1.45
-    gal_bin_min: 0.0001
-    sample_num: 1000
-    z_noisy: "PHZ"
-    z_true: "Z_TRUE"
-
-  multiple_realizations:
-    n_runs: 10 # number of realizations to simulate
-    output_csv: "/Users/r.kanaki/code/spatial_selection_photo_z/output/lognormal_sims"
-
-output_path:
-  data_prep_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_data_prep"
-  stratified_data_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_data_prep/"
-  model_eval_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_inference_comparison/"
-  model_eval_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_inference_comparison/"
-  spatial_select_single_real_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_single_real/"
-  spatial_select_single_real_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_single_real/"
-  spatial_select_bootstrap_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_bootstrap/"
-  spatial_select_bootstrap_base_dir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_bootstrap/"
-  stratified_data_names:
-    high_density: "high_density.csv.bz2"
-    low_density: "low_density.csv.bz2"
-    random_sample: "random_sampling.csv.bz2"
