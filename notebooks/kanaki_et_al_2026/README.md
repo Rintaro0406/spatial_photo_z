@@ -2,7 +2,7 @@
 - Kanaki, R., et al. (2026), *[Add arXiv or DOI link here later]*.# Notebooks
 
 This directory contains the Jupyter notebooks accompanying  
-**Kanaki, R., et al. (2026)**, *[Add arXiv or DOI link here when available]*.
+**Kanaki, R., et al. (2026)**, *[Add arXiv or DOI link later]*.
 
 The notebooks are organised to mirror the structure of the paper and provide
 transparent, step-by-step documentation of the data preparation, spatial
@@ -44,7 +44,7 @@ This notebook:
 - Predicts the global posterior distribution by estimating LGCP hyperparameter using one step EM-Inference.
 - Produces the main figures appearing in the Results section
 
-It documents the core scientific outputs of the analysis.
+It documents the core scientific outputs of the analysis on paper.
 
 ---
 
@@ -96,4 +96,4 @@ and exploratory validation of the results.
 
 ## Reference
 
-Kanaki, R., et al. (2026), *[Add arXiv or DOI link here when available]*.
+Kanaki, R., et al. (2026), *[Add arXiv or DOI link later]*.
