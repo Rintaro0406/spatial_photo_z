@@ -44,7 +44,6 @@ data_prep_params: # data preparation parameters
     - sed_template
   abs_mag: # absolute magnitude
     - abs_mag_r
-  target: "z" # target variable, redshift
   nside: 32 # e.g. 32 then 32x32x12 = 12288 pixels
   sampling_rate: 64  # e.g. 64 then 1/64 of the data of whole mice catalog will be used
   mean_shift_sg: 2.36 # sg = 1 sigma: standard deviation
@@ -52,21 +51,6 @@ data_prep_params: # data preparation parameters
   seed: 42  # seed for random state
   ra_col: "ra" # right ascension column name
   dec_col: "dec" # declination column name
-  test_size: 0.2
-  bins: # LSST photo-z bins
-    - [0.0, 0.4]
-    - [0.4, 0.6]
-    - [0.6, 0.8]
-    - [0.8, 1.0]
-    - [1.0, 1.4]
-  bin_labels:
-    - "0.0-0.4"
-    - "0.4-0.6"
-    - "0.6-0.8"
-    - "0.8-1.0"
-    - "1.0-1.4"
-  n_bootstrap: 100
-  eval_counts: [1, 5, 10, 20, 25, 50, 75, 100]
 
 inference_params:
   key_seed: 42
@@ -75,47 +59,24 @@ inference_params:
   gal_bin_max: 1.45
   gal_bin_min: 0.0001
   sample_num: 1000
-  output_path: "outputs/"
+  output_path: "outputs/kanaki_et_al_2026/results/"
 
-output_path:
-  data_prep_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_data_prep"
-  inference_output: "/Users/r.kanaki/code/data/spatial_photo_z/mice_gc_inference_output"
-  stratified_data_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_data_prep/"
-  model_eval_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_inference_comparison/"
-  model_eval_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_inference_comparison/"
-  spatial_select_single_real_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_single_real/"
-  spatial_select_single_real_basedir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_single_real/"
-  spatial_select_bootstrap_plots: "/Users/r.kanaki/code/spatial_selection_photo_z/plots/test/test_spatial_select_bootstrap/"
-  spatial_select_bootstrap_base_dir: "/Users/r.kanaki/code/spatial_selection_photo_z/output/test/test_spatial_select_bootstrap/"
+appendix_a1_params:
+  output_path: "outputs/kanaki_et_al_2026/a1_appendix/"
   stratified_data_names:
     high_density: "high_density.csv.bz2"
     low_density: "low_density.csv.bz2"
     random_sample: "random_sampling.csv.bz2"
-
-models_params_comparison:
-  random_forest:
-    enabled: true
-    n_estimators: 100
-    max_depth: 20
-    random_state: 42
-  1nn:
-    enabled: true
-    neighbors: 1
-    metric: "euclidean"
-  5nn:
-    enabled: true
-    neighbors: 5
-    metric: "euclidean"
-  10nn:
-    enabled: true
-    neighbors: 10
-    metric: "euclidean"
-  20nn:
-    enabled: true
-    neighbors: 20
-    metric: "euclidean"
-
-models_params_bootstrap:
+  magnitude_error_realization: # magnitude error realization in DES bands
+    - g_des_realization_error
+    - r_des_realization_error
+    - i_des_realization_error
+    - z_des_realization_error
+    - y_des_realization_error
+  target: "z" # target variable, redshift
+  seed: 42  # seed for random state
+  test_size: 0.2
+  n_bootstrap: 100
   random_forest:
     enabled: true
     n_estimators: 100
@@ -125,3 +86,15 @@ models_params_bootstrap:
     enabled: true
     neighbors: 1
     metric: "euclidean"
+  bins: # LSST photo-z bins
+    - [0.0, 0.4]
+    - [0.4, 0.6]
+    - [0.6, 0.8]
+    - [0.8, 1.0]
+    - [1.0, 1.4]
+  bin_labels:   
+    - "0.0-0.4"
+    - "0.4-0.6"
+    - "0.6-0.8"
+    - "0.8-1.0"
+    - "1.0-1.4"

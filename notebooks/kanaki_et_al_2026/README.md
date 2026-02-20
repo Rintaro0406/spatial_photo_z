@@ -20,7 +20,7 @@ These notebooks are intended to:
 
 ## Notebook Overview
 
-### 01_section_2_data.ipynb  
+### 03_section_3_data.ipynb  
 **Purpose:** Data acquisition and preprocessing  
 
 This notebook documents:
@@ -35,13 +35,13 @@ dataset used for all subsequent analyses.
 
 ---
 
-### 02_section_4_results.ipynb  
+### 04_section_4_results.ipynb  
 **Purpose:** Spatial redshift inference and main results  
 
 This notebook:
 - Executes the hierarchical spatial inference pipeline
 - Evaluates posterior distributions across pixels using the variational inference for redshift fractions
-- Predicts the global posterior distribution by estimating LGCP hyperparameter using one step EM-Inference.
+- Predicts the posterior distribution of the redshift distribution using one step EM-Inference for spatial modelling
 - Produces the main figures appearing in the Results section
 
 It documents the core scientific outputs of the analysis on paper.
@@ -49,29 +49,35 @@ It documents the core scientific outputs of the analysis on paper.
 ---
 
 ### a1_appendix.ipynb  
-**Purpose:** Log-Gaussian Cox process (LGCP) modelling details  
+**Purpose:** Spatial selection effect stress test  
 
 This notebook:
-- 
+- Investigates whether calibration fields (e.g., COSMOS-like regions) are overdense relative to the full survey footprint  
+- Constructs high-density, low-density, and random spatial subsamples  
+- Evaluates the impact of spatial selection on photometric redshift calibration using MICE-GC mocks  
 
-It complements the theoretical description provided in Appendix A.
+It corresponds to Appendix A and provides a controlled experiment assessing the robustness of redshift calibration under extreme spatial inhomogeneity.
 
 ---
 
 ### a2_appendix.ipynb  
-**Purpose:** Correlation diagnostics and robustness checks  
+**Purpose:** Pixel-wise independence validation  
 
 This notebook includes:
-- Pearson correlation analysis between neighbouring pixels
+- Pearson correlation analysis between neighbouring HEALPix pixels  
+- Quantification of angular-scale correlations relevant to the likelihood factorisation assumption  
 
-It corresponds to supplementary analyses presented in Appendix A.
+It corresponds to Appendix A and tests whether treating pixels as conditionally independent is a valid approximation at the adopted resolution.
+
 ---
 ### a3_appendix.ipynb  
-**Purpose:** Correlation diagnostics and robustness checks  
+**Purpose:** Sub-pixel clustering diagnostics  
 
-- Ripley’s K-function diagnostics
+This notebook includes:
+- Ripley’s K-function analysis of galaxy positions  
+- Diagnostics of clustering below the HEALPix pixel scale  
 
-It corresponds to supplementary analyses presented in Appendix A.
+It corresponds to Appendix A and complements the pixel-level correlation tests by probing sub-pixel spatial structure.
 
 ---
 

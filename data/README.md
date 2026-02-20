@@ -30,6 +30,16 @@ The analysis in *Kanaki et al. (2026)* requires:
 
 Ensure that your export includes all required columns for the scripts and notebooks.
 
+---
+## Data Acquisition of HSC and COSMOS Data
+
+For details on the data retrieval and preprocessing steps, see the corresponding notebook:
+
+`../notebooks/kanaki_et_al_2026/a1_appendix.ipynb`
+
+---
+
+
 ## References
 
 - Fosalba, P., et al. (2015), *The MICE Grand Challenge lightcone simulation – I. Dark matter clustering*,  
@@ -39,5 +49,11 @@ Ensure that your export includes all required columns for the scripts and notebo
   https://ui.adsabs.harvard.edu/abs/2015MNRAS.453.1513C
 
 - CosmoHub: https://cosmohub.pic.es/
+
+- Tanaka et al. (2017), *Photometric Redshifts for Hyper Suprime-Cam Subaru Strategic Program Data Release 1*,
+  https://ui.adsabs.harvard.edu/abs/2018PASJ...70S...9T/abstract
+
+- Weaver et al. (2022), *COSMOS 2020: A Panchromatic View of the Universe to z~10 from Two Complementary Catalogs*,
+  https://iopscience.iop.org/article/10.3847/1538-4365/ac3078
 
 - Kanaki, R., et al. (2026), *[Add arXiv or DOI link here later]*.
