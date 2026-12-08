@@ -99,4 +99,5 @@ Kanaki et al. (2026), *Bayesian Spatial Modelling of Photometric Redshift Distri
 
 ## License
 
-Copyright (c) 2026, Rintaro Kanaki
+This software is released under the MIT License.
+See the [LICENSE](LICENSE) file for details.
